@@ -1,0 +1,42 @@
+<ion-card *ngIf="publicacion">
+
+  <!-- Fotografía de la publicación -->
+  <ion-img
+    *ngIf="publicacion.fotografia"
+    [src]="publicacion.fotografia"
+    [alt]="publicacion.titulo">
+  </ion-img>
+
+  <!-- Título y fecha -->
+  <ion-card-header>
+
+    <ion-card-title>
+      {{ publicacion.titulo }}
+    </ion-card-title>
+
+    <ion-card-subtitle>
+      {{ publicacion.fecha | date:'dd/MM/yyyy' }}
+    </ion-card-subtitle>
+
+  </ion-card-header>
+
+  <!-- Descripción y botón de eliminación -->
+  <ion-card-content>
+
+    <p class="descripcion">
+      {{ publicacion.descripcion }}
+    </p>
+
+    <ion-button
+      expand="block"
+      fill="outline"
+      color="danger"
+      (click)="eliminarPublicacion()">
+
+      Eliminar publicación
+
+    </ion-button>
+
+  </ion-card-content>
+
+</ion-card>

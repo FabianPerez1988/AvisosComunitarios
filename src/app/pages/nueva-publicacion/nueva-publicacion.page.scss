@@ -1,0 +1,79 @@
+ion-content {
+  --background: #f4f6f9;
+}
+
+.contenedor-formulario {
+  max-width: 600px;
+  margin: 20px auto;
+  padding: 24px;
+  background-color: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  box-sizing: border-box;
+}
+
+h2 {
+  margin-top: 0;
+  font-size: 24px;
+  font-weight: 700;
+  color: #263238;
+}
+
+.subtitulo {
+  font-size: 14px;
+  color: #757575;
+  line-height: 1.5;
+  margin-bottom: 24px;
+}
+
+ion-item {
+  --background: #f8f9fa;
+  --color: #263238;
+  --border-radius: 8px;
+  margin-bottom: 16px;
+  border-radius: 8px;
+}
+
+.seccion-fotografia {
+  margin-top: 24px;
+  margin-bottom: 24px;
+  width: 100%;
+  display: flow-root;
+  overflow: hidden;
+}
+
+.seccion-fotografia ion-label {
+  font-size: 16px;
+  font-weight: 600;
+  color: #263238;
+}
+
+/* Mantener el componente dentro del formulario */
+app-captura-foto {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  overflow: hidden;
+  margin-bottom: 16px;
+}
+
+ion-button {
+  --border-radius: 10px;
+  min-height: 46px;
+  margin-top: 12px;
+  font-weight: 500;
+}
+
+.mensaje-error {
+  font-size: 14px;
+  padding: 12px;
+  background-color: #ffebee;
+  border-radius: 8px;
+}
+
+@media (max-width: 600px) {
+  .contenedor-formulario {
+    margin: 8px auto;
+    padding: 16px;
+  }
+}

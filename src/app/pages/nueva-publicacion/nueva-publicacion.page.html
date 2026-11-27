@@ -1,0 +1,83 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Nueva publicación</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <div class="contenedor-formulario">
+
+    <h2>Crear aviso comunitario</h2>
+
+    <p class="subtitulo">
+      Completa los datos para compartir un aviso
+      con tu comunidad.
+    </p>
+
+    <!-- Título de la publicación -->
+    <ion-item>
+      <ion-input
+        label="Título"
+        labelPlacement="stacked"
+        placeholder="Ingresa el título del aviso"
+        [(ngModel)]="titulo">
+      </ion-input>
+    </ion-item>
+
+    <!-- Descripción de la publicación -->
+    <ion-item>
+      <ion-textarea
+        label="Descripción"
+        labelPlacement="stacked"
+        placeholder="Describe tu aviso comunitario"
+        [(ngModel)]="descripcion"
+        [autoGrow]="true"
+        [rows]="4">
+      </ion-textarea>
+    </ion-item>
+
+    <!-- Componente de captura fotográfica -->
+    <div class="seccion-fotografia">
+
+      <ion-label>Fotografía</ion-label>
+
+      <app-captura-foto
+        (fotografiaCapturada)="recibirFotografia($event)">
+      </app-captura-foto>
+
+    </div>
+
+    <!-- Mensajes de validación -->
+    <ion-text color="danger" *ngIf="mensajeError">
+      <p class="mensaje-error">
+        {{ mensajeError }}
+      </p>
+    </ion-text>
+
+    <!-- Guardar publicación -->
+    <ion-button
+      expand="block"
+      color="primary"
+      [disabled]="guardando"
+      (click)="guardarPublicacion()">
+
+      {{ guardando ? 'Guardando...' : 'Guardar publicación' }}
+
+    </ion-button>
+
+    <!-- Regresar al inicio -->
+    <ion-button
+      expand="block"
+      fill="outline"
+      color="medium"
+      [disabled]="guardando"
+      (click)="volverInicio()">
+
+      Volver al inicio
+
+    </ion-button>
+
+  </div>
+
+</ion-content>

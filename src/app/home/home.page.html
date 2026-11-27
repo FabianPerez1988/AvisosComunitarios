@@ -1,21 +1,54 @@
-<ion-header [translucent]="true">
-  <ion-toolbar>
-    <ion-title> Blank </ion-title>
+
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Avisos comunitarios</ion-title>
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">Blank</ion-title>
-    </ion-toolbar>
-  </ion-header>
+<ion-content class="ion-padding">
 
-  <div id="container">
-    <strong>Ready to create an app?</strong>
-    <p>
-      Start with Ionic
-      <a target="_blank" rel="noopener noreferrer" href="https://ionicframework.com/docs/components">UI Components</a>
+  <div class="contenedor-principal">
+
+    <h2>Publicaciones de la comunidad</h2>
+
+    <p class="subtitulo">
+      Comparte información y mantente conectado
+      con tu comunidad.
     </p>
+
+    <ion-button
+      expand="block"
+      (click)="nuevaPublicacion()">
+
+      Crear nueva publicación
+
+    </ion-button>
+
+    <!-- Mensaje cuando no existen publicaciones -->
+    <div
+      class="sin-publicaciones"
+      *ngIf="listaPublicaciones.length === 0">
+
+      <ion-text color="medium">
+        <h3>No hay publicaciones disponibles</h3>
+        <p>Crea el primer aviso de tu comunidad.</p>
+      </ion-text>
+
+    </div>
+
+    <!-- Listado de publicaciones almacenadas -->
+    <ion-list
+      *ngIf="listaPublicaciones.length > 0"
+      style="background: transparent; padding: 0;">
+
+      <app-publicacion
+        *ngFor="let publicacion of listaPublicaciones"
+        [publicacion]="publicacion"
+        (solicitarEliminar)="confirmarEliminacion($event)">
+      </app-publicacion>
+
+    </ion-list>
+
   </div>
+
 </ion-content>

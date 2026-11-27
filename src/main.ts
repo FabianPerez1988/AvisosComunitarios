@@ -11,6 +11,12 @@ import { IonicRouteStrategy, provideIonicAngular } from '@ionic/angular';
 import { AppComponent } from './app/app.component';
 import { routes } from './app/app.routes';
 
+// Importación de Ionic PWA Elements para utilizar la cámara en la web.
+import { defineCustomElements } from '@ionic/pwa-elements/loader';
+
+// Inicialización de los componentes web.
+defineCustomElements(window);
+
 bootstrapApplication(AppComponent, {
   providers: [
     { provide: RouteReuseStrategy, useClass: IonicRouteStrategy },

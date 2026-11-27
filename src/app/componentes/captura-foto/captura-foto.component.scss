@@ -1,0 +1,38 @@
+.contenedor-foto {
+  margin-top: 16px;
+  margin-bottom: 16px;
+}
+
+ion-button {
+  --border-radius: 10px;
+  min-height: 45px;
+  font-weight: 500;
+}
+
+.vista-previa {
+  margin-top: 16px;
+  padding: 8px;
+  border: 1px solid #dddddd;
+  border-radius: 12px;
+  background-color: #f5f5f5;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.vista-previa img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 280px;
+  object-fit: contain;
+  border-radius: 8px;
+}
+
+ion-text p {
+  font-size: 14px;
+  margin-top: 10px;
+}
+
+ion-spinner {
+  margin-right: 8px;
+}

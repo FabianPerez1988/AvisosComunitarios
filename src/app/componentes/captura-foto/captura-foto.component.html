@@ -1,0 +1,35 @@
+<div class="contenedor-foto">
+
+  <ion-button
+    expand="block"
+    type="button"
+    [disabled]="capturando"
+    (click)="tomarFotografia()">
+
+    <ion-spinner
+      *ngIf="capturando"
+      name="crescent"
+      slot="start">
+    </ion-spinner>
+
+    {{ capturando ? 'Capturando fotografía...' : 'Tomar fotografía' }}
+
+  </ion-button>
+
+  <!-- Vista previa de la fotografía capturada -->
+  <div class="vista-previa" *ngIf="fotografia">
+
+    <img
+      [src]="fotografia"
+      alt="Fotografía de la publicación">
+
+  </div>
+
+  <!-- Mensaje de error -->
+  <ion-text color="danger" *ngIf="mensajeError">
+
+    <p>{{ mensajeError }}</p>
+
+  </ion-text>
+
+</div>

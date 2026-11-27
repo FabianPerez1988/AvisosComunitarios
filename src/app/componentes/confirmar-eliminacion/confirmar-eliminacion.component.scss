@@ -1,0 +1,38 @@
+ion-content {
+  --background: #ffffff;
+}
+
+.contenedor-confirmacion {
+  padding: 16px;
+  text-align: center;
+}
+
+h2 {
+  margin-top: 10px;
+  margin-bottom: 16px;
+  font-size: 24px;
+  font-weight: 700;
+  color: #263238;
+}
+
+p {
+  font-size: 16px;
+  line-height: 1.6;
+  color: #455a64;
+}
+
+.advertencia {
+  background-color: #ffebee;
+  color: #c62828;
+  padding: 12px;
+  border-radius: 8px;
+  font-size: 14px;
+  margin-bottom: 24px;
+}
+
+ion-button {
+  --border-radius: 10px;
+  min-height: 45px;
+  margin-top: 12px;
+  font-weight: 500;
+}
